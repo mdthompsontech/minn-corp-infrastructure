@@ -594,7 +594,7 @@ Domain `minn-corp.example`. VPS IP never in DNS; all traffic via tunnels. Tunnel
 **`Admin Access` detail** (policy ID `00000000-0000-0000-0000-000000000000`, created 2026-05-06, last updated 2026-06-30):
 - **Rule:** `Include → Emails → admin@minn-corp.example`
 - **Session duration:** same as application session timeout
-- **Consuming applications (3):** `ssh`, `web`, and **`App Launcher`** (`minn-corp-example.cloudflareaccess.com`)
+- **Consuming applications (3):** `ssh`, `web`, and **`App Launcher`** (`<team>.cloudflareaccess.com.`)
 
 📝 **The third consumer is the App Launcher**, Cloudflare's Access portal. It is a legitimate application object that counts toward the policy's usage total but does not appear in the main self-hosted Applications list. A prior apparent discrepancy between "used by 3" and two visible applications is explained by this and is **not** an anomaly.
 
@@ -716,7 +716,7 @@ echo "TEST-FORCE-0" > /home/minncore/scripts/state/asuswrt-merlin-last-tag.txt
 ```bash
 /home/minncore/scripts/check-asuswrt-release.sh
 ```
-Expected: the release message printed to the terminal **and** delivered to the Minn-Core Telegram bot within seconds. Terminal output without a Telegram message means the delivery path is broken (§11).
+Expected: the release message printed to the terminal **and** delivered to the private alerting bot within seconds. Terminal output without a Telegram message means the delivery path is broken (§11).
 
 ### Failed-login review
 
@@ -761,7 +761,7 @@ fi
 
 This accepts either a bare token or a `KEY=value` line, so a future paste in either format is safe. Note that the script runs under `set -euo pipefail`: a token file that exists but is unreadable will fail at the `head` call with a specific `head: cannot open …` error before the guard runs. That was judged acceptable — the raw error names the file and the operation, which is more diagnostic than a generic message, and adding `|| true` to route around it would reintroduce failure suppression into a script being hardened against exactly that.
 
-✅ **Delivery verified end-to-end 2026-08-02.** A forced test produced a real message in the Minn-Core Telegram bot at 19:47:52 local, including a GitHub preview card. Independent corroboration: the bot's chat history showed **no traffic at all** between `/start` on 2026-07-22 and that test — confirming the cron had genuinely never delivered.
+✅ **Delivery verified end-to-end 2026-08-02.** A forced test produced a real message in the private alerting bot at 19:47:52 local, including a GitHub preview card. Independent corroboration: the bot's chat history showed **no traffic at all** between `/start` on 2026-07-22 and that test — confirming the cron had genuinely never delivered.
 
 📝 **The lesson this cost.** Every observable indicator said the system was healthy: the script existed, cron was scheduled, cron ran, the state file updated with real tags. The single thing that mattered had never once worked. Verify the *outcome* of an alerting path, not the pipeline leading to it.
 
