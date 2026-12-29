@@ -594,7 +594,7 @@ Domain `minn-corp.example`. VPS IP never in DNS; all traffic via tunnels. Tunnel
 **`Admin Access` detail** (policy ID `00000000-0000-0000-0000-000000000000`, created 2026-05-06, last updated 2026-06-30):
 - **Rule:** `Include → Emails → admin@minn-corp.example`
 - **Session duration:** same as application session timeout
-- **Consuming applications (3):** `ssh`, `web`, and **`App Launcher`** (`<team>.cloudflareaccess.com.`)
+- **Consuming applications (3):** `ssh`, `web`, and **`App Launcher`** (`<team>.cloudflareaccess.com`)
 
 📝 **The third consumer is the App Launcher**, Cloudflare's Access portal. It is a legitimate application object that counts toward the policy's usage total but does not appear in the main self-hosted Applications list. A prior apparent discrepancy between "used by 3" and two visible applications is explained by this and is **not** an anomaly.
 
