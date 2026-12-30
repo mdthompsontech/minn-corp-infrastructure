@@ -623,7 +623,7 @@ Standing rules. Not negotiable, no convenience exceptions. (Conversational-conte
    | NordVPN account session (Fedora) | `~/.config/nordvpn/` (mode 700, managed by the daemon) |
    | Open Notebook provider keys (if any) | 🔴 UNKNOWN — not yet audited (§12) |
    | Contabo panel / VNC console credentials | Contabo panel Secret Management; VNC password also retrieved and stored operator-side (§3.4) |
-   | thirdparty-aggregator.example API token | vendor dashboard; removed from Fedora `settings.json` 2026-08-02 (backup file `~/.claude/settings.json.bak.20260802` still contains it) |
+   | thirdparty-aggregator.example API token | vendor dashboard; removed from Fedora `settings.json` 2026-08-02 (backup file `~/.claude/an older settings backup still contains it` still contains it) |
 
 4. **Any credential exposed anywhere it shouldn't be is burned** — rotate immediately. (Happened twice in the Hermes era.)
 5. **Never `setenforce 0`** — fix SELinux labels/booleans correctly.
