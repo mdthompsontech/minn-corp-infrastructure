@@ -2,6 +2,8 @@
 
 > **PUBLIC / SANITIZED VERSION.** This is a real, actively-maintained infrastructure baseline with network identifiers replaced for publication: public IPs use RFC 5737/3849 documentation ranges (`198.51.100.x`, `192.0.2.x`, `203.0.113.x`, `2001:db8::/32`), the domain is rewritten to `.example`, and account emails, instance IDs, and policy UUIDs are replaced or redacted. Internal RFC 1918 addressing, hostnames, architecture, configuration, incident history, and verification status are unaltered. Nothing in this document was written for publication after the fact — it is the working document, sanitized.
 
+> **Redaction-only edit, 2026-12-29.** A few identifying details (an alerting bot's name, an access-portal hostname and a backup file's name) were generalized after publication. No historical facts, dates or incident details were changed.
+
 **Date:** 2026-08-08
 **Owner:** Matthew Thompson
 **Supersedes:** all prior versions (v8–v16)
@@ -358,7 +360,7 @@ A **second, entirely independent** Claude Code install runs on the Fedora 44 wor
 
 🚨 **Formerly routed through a third-party API proxy — now removed.** Until 2026-08-02, `settings.json` contained a top-level `env` block hardcoding `ANTHROPIC_BASE_URL` to `https://thirdparty-aggregator.example` and an `ANTHROPIC_AUTH_TOKEN` for that service (§5). Because it was a config-level override rather than a launch flag, **every Fedora Claude Code session — including all file reads and project context — routed through third-party infrastructure.**
 
-Removal was performed as a structural JSON edit (Python's `json` module popping the `env` key), not a regex or `sed` substitution, to avoid producing invalid JSON. Backup retained at `~/.claude/settings.json.bak.20260802`.
+Removal was performed as a structural JSON edit (Python's `json` module popping the `env` key), not a regex or `sed` substitution, to avoid producing invalid JSON. An older backup of the file was retained.
 
 Two observations from the removal, both worth knowing:
 - The subsequent launch reported **`Not logged in`**, proving the proxy had been this install's *only* authentication path — there was no OAuth session underneath it. `/login` was completed normally.
@@ -623,7 +625,7 @@ Standing rules. Not negotiable, no convenience exceptions. (Conversational-conte
    | NordVPN account session (Fedora) | `~/.config/nordvpn/` (mode 700, managed by the daemon) |
    | Open Notebook provider keys (if any) | 🔴 UNKNOWN — not yet audited (§12) |
    | Contabo panel / VNC console credentials | Contabo panel Secret Management; VNC password also retrieved and stored operator-side (§3.4) |
-   | thirdparty-aggregator.example API token | vendor dashboard; removed from Fedora `settings.json` 2026-08-02 (backup file `~/.claude/an older settings backup still contains it` still contains it) |
+   | thirdparty-aggregator.example API token | vendor dashboard; removed from Fedora `settings.json` 2026-08-02 (an older settings backup still contains it) |
 
 4. **Any credential exposed anywhere it shouldn't be is burned** — rotate immediately. (Happened twice in the Hermes era.)
 5. **Never `setenforce 0`** — fix SELinux labels/booleans correctly.
